@@ -1,0 +1,420 @@
+
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background: #111111; /* ⬅️ Fondo principal Negro/Gris muy oscuro */
+    color: #FFFFFF; /* Color de texto base: Blanco */
+}
+
+
+.fondo-gradiente {
+    /* Fondo que simula la superficie del neumorfismo */
+    background: linear-gradient(135deg, #1A0033 0%, #350059 100%); 
+    color: #FFFFFF;
+}
+
+.fondo-purple {
+    background: #0d0d0d; /* Un negro diferente para contraste */
+    color: #FFFFFF;
+}
+
+
+
+h1, h3, h4, h5 {
+    font-family: 'Oswald', sans-serif;
+    color: #DDA0DD; /* Color de encabezados: Lila/Morado claro */
+}
+ 
+h2 {
+    font-family: 'Oswald', sans-serif;
+    color: #DDA0DD;
+    font-weight: 700
+
+}
+
+h2::after { /* Línea decorativa bajo h2 */
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #DDA0DD;
+    border-radius: 2px;
+}
+
+/* ===================================== */
+/* 4. Navbar (Dark Neumorphic) */
+/* ===================================== */
+.navbar {
+    background: #111111; /* Color base del navbar, igual al body */
+    /* ⬅️ Aplicando Dark Neumorphism */
+    box-shadow: 6px 6px 12px #6700ac,   /* Sombra oscura (deep purple) */
+                -6px -6px 12px #3d0066; /* Sombra clara (light purple/luz) */
+}
+.navbar-brand {
+    color: #ffffff; /* Color del texto 'My Portfolio' */
+}
+.navbar-brand:hover{
+    color: #DDA0DD;
+}
+.nav-link {
+    color: #FFFFFF;
+}
+.nav-link:hover {
+    color: #DDA0DD;
+}
+
+/* ===================================== */
+/* 5. Cards de Proyectos (Dark Neumorphic) */
+/* ===================================== */
+.card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #181818; /* Fondo de la Card ligeramente más claro que el body */
+    
+    /* ⬅️ Aplicando Dark Neumorphism */
+    box-shadow: 8px 8px 16px #0b001a, 
+                -8px -8px 16px #3d0066; 
+    transition: all 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-8px);
+    /* Sombras más grandes al hacer hover */
+    box-shadow: 12px 12px 25px #0b001a,
+                -12px -12px 25px #3d0066;
+}
+
+/* ===================================== */
+/* 6. Botones Neumórficos (Dark Neumorphic) */
+/* ===================================== */
+.btn-neumorphic {
+    background: #181818; /* Fondo del botón */
+    border: none;
+    color: #DDA0DD; 
+    
+    /* ⬅️ Aplicando Dark Neumorphism */
+    box-shadow: 5px 5px 10px #320a6a, 
+                -5px -5px 10px #3d0066; 
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+}
+
+.btn-neumorphic:hover {
+    /* ⬅️ Efecto de hundimiento (Inset Shadow) */
+    box-shadow: inset 5px 5px 10px #4a00b1,
+                inset -5px -5px 10px #6900ae;
+    transform: translateY(2px);
+}
+
+/* ===================================== */
+/* 7. Footer e Íconos */
+/* ===================================== */
+.iconos-rrss a {
+    color: #FFFFFF;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.iconos-rrss a:hover {
+    color: #DDA0DD;
+    transform: scale(1.2);
+}
+
+footer {
+    background: #111111;
+    color: #FFFFFF;
+    /* ⬅️ Sombra de hundimiento (Inset Shadow) */
+    box-shadow: inset 5px 5px 10px #0b001a,
+                inset -5px -5px 10px #3d0066;
+}
+section {
+  padding: 3rem 0;
+  transition: background 0.5s ease, transform 0.5s ease;
+}
+
+section:hover {
+  transform: scale(1.01);
+}
+
+/* ===================================== */
+/* Corrección del Menú Offcanvas (Hamburguesa) */
+/* ===================================== */
+
+/* 1. Fondo del Offcanvas */
+.offcanvas {
+    /* Usamos un color oscuro similar al fondo del body o de las cards */
+    background-color: #181818; /* Gris oscuro o negro, similar a las cards */
+    color: #FFFFFF;
+}
+
+/* 2. Título del Offcanvas (Para asegurar el color) */
+.offcanvas-title {
+    color: #DDA0DD; /* El color morado claro que usas para los encabezados */
+}
+
+/* 3. Estilo de los Enlaces del Menú (Contenido del Offcanvas) */
+
+
+.offcanvas-body .navbar-nav .nav-item .nav-link:hover {
+    color: #DDA0DD; /* Color morado claro al pasar el ratón */
+}
+
+/* 4. El botón de cerrar (la 'X') */
+.offcanvas-header .btn-close {
+    /* Para que el icono 'X' sea visible, lo coloreamos con un filtro o cambiamos su estilo */
+    background-color: transparent;
+    filter: invert(1) grayscale(100%) brightness(100%) sepia(0%); /* Vuelve el icono blanco */
+    opacity: 0.8; 
+}
+.offcanvas-header .btn-close:hover {
+    filter: invert(1) grayscale(100%) brightness(100%) sepia(0%);
+    opacity: 1; 
+}
+.navbar-toggler-icon {
+    /* Filtro para hacer que el icono de la hamburguesa sea blanco */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* También puedes asegurar que el botón en sí tenga un borde blanco si lo deseas */
+.navbar-toggler {
+    border-color: #FFFFFF; /* Borde blanco para el botón de la hamburguesa */
+}
+.navbar-toggler:hover .navbar-toggler-icon {
+    /* SVG Morado: cambiamos el color stroke a DDA0DD */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23DDA0DD' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* 3. Aseguramos que el borde también cambie (si definiste borde) */
+.navbar-toggler:hover {
+    border-color: #DDA0DD;
+}
+
+.offcanvas-body .navbar-nav .nav-item .nav-link {
+    /* Mantenemos los estilos de color y añadimos espaciado */
+    color: #FFFFFF; 
+    padding: 10px 15px; /* ⬅️ Aumentamos el padding vertical (10px) y horizontal (15px) */
+    
+    /* Agregamos una propiedad display para que el padding horizontal funcione */
+    display: block; 
+}
+
+.offcanvas-body .navbar-nav .nav-item {
+    margin-bottom: 5px; /* ⬅️ Añadimos un pequeño margen entre cada elemento de la lista */
+}
+
+/* ===================================== */
+/* Aumentar tamaño de textos en la sección #about */
+/* ===================================== */
+
+/* Título principal (Isabella Mejía Salinas) */
+h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 4.2rem; /* ⬅️ Aumentado de 4rem a 5rem */
+    font-weight: 600;
+}
+
+/* Subtítulo (Estudiante de Ingeniería Informática...) */
+h5 {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem; /* ⬅️ Aumentado de 1rem a 1.5rem */
+    font-weight: 400;
+}
+
+/* Párrafo de la descripción */
+p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem; /* ⬅️ Aumentado de 1rem a 1.15rem */
+    font-weight: 400;
+    line-height: 1.7; /* Opcional: mejora la legibilidad del texto grande */
+}
+
+/* ================================================= */
+/* TAMAÑOS DE FUENTE BASE (ESCRITORIO / Pantallas Grandes) */
+/* ================================================= */
+
+/* Título principal (Isabella Mejía Salinas) */
+h1 {
+    font-size: 5rem; /* Tamaño para pantallas grandes (> 992px) */
+    font-weight: 600;
+}
+
+/* Subtítulo (Estudiante de Ingeniería Informática...) */
+h5 {
+    font-size: 1.5rem; /* Tamaño para pantallas grandes (> 992px) */
+}
+
+/* Párrafo de la descripción */
+p {
+    font-size: 1.15rem; /* Tamaño para pantallas grandes (> 992px) */
+    line-height: 1.7; 
+}
+
+
+/* ================================================= */
+/* 💻 TAMAÑOS PARA TABLETAS (MEDIANO: 768px a 991px) */
+/* ================================================= */
+@media (max-width: 991px) {
+    h1 {
+        font-size: 4rem; /* Reducción para Tablets */
+    }
+    h5 {
+        font-size: 1.3rem; 
+    }
+    p {
+        font-size: 1.1rem; 
+    }
+}
+
+
+/* ================================================= */
+/* 📱 TAMAÑOS PARA MÓVILES (PEQUEÑO: < 767px) */
+/* ================================================= */
+@media (max-width: 767px) {
+    h1 {
+        font-size: 2.8rem; /* Reducción significativa para Móviles */
+    }
+    h5 {
+        font-size: 1.1rem; 
+    }
+    p {
+        font-size: 1rem; /* Tamaño base o ligeramente aumentado para móviles */
+    }
+}
+
+/* ================================================= */
+/* 🖥️ TAMAÑOS PARA PANTALLAS EXTRA GRANDES (XL: ≥ 1200px) */
+/* ================================================= */
+@media (min-width: 1200px) {
+    /* Título principal (Isabella Mejía Salinas) */
+    h1 {
+        font-size: 4.45rem; /* ⬅️ ¡Aún más grande para XL! */
+    }
+    
+    /* Subtítulo (Estudiante de Ingeniería Informática...) */
+    h5 {
+        font-size: 1.5rem; 
+    }
+    
+    /* Párrafo de la descripción */
+    p {
+        font-size: 1.1rem; 
+    }
+}
+
+/* Mejora la visibilidad del texto atenuado en el tema oscuro */
+.text-muted {
+    color: #AAAAAA !important; /* Un gris claro para mayor legibilidad sobre negro */
+}
+/* Estilo del texto pequeño para el detalle de la secundaria */
+.small {
+    font-size: 0.9rem;
+}
+
+/* Modifica la regla de Bootstrap/General para que el padding vertical sea menor */
+/* Esto afectará a todas las secciones si no usas un ID específico */
+
+section {
+    /* ... otros estilos */
+    padding-top: 50px; /* ⬅️ Reducido de 80px a 50px */
+    /* ... otros estilos */
+}
+
+/* Opcional y más específico: si quieres que solo Estudios se suba más */
+#estudios {
+    padding-top: 30px !important; 
+}
+
+/* Modifica esta regla en tu archivo CSS (probablemente la regla 'section' general) */
+section {
+    /* ... otros estilos de padding y transición */
+    
+    /* ESTA ES LA CLAVE */
+    scroll-margin-top: 80px; /* ⬅️ Añade o verifica este valor */ 
+    
+    /* ... otros estilos */
+}
+
+/* ================================================= */
+/* ESTILOS ESPECÍFICOS PARA LA SECCIÓN FORMACIÓN/SKILLS */
+/* ================================================= */
+
+/* Título de las subsecciones (Experiencia Académica, Habilidades Técnicas) */
+#skills .row > div h3 {
+    color: #DDA0DD; /* Color morado claro */
+    font-weight: 700; /* fw-bold (generalmente es 700) */
+    text-align: center;
+}
+
+/* Títulos de los Estudios (Ingeniería Informática, Bachiller Académica) */
+#skills .estudio-item h4 {
+    color: #FFFFFF; /* Color blanco */
+    font-weight: 700; /* fw-bold */
+}
+
+/* Títulos de las Categorías de Habilidades (Lenguajes, Desarrollo Web, etc.) */
+#skills .col-lg-6 .row h4 {
+    color: #DDA0DD; /* Color morado claro */
+    font-weight: 700; /* fw-bold */
+}
+
+/* Estilo del borde izquierdo de la experiencia académica */
+#skills .border-start {
+    border-left: 3px solid #FFFFFF !important; /* El borde debe ser visible (ej: blanco) */
+}
+
+/* Asegurar que el padding izquierdo del borde se aplique */
+#skills .ps-3 {
+    padding-left: 1rem !important; /* Aproximadamente 16px */
+}
+
+/* Estilos de responsividad para el texto que ya habías definido */
+.text-muted {
+    color: #AAAAAA !important; 
+}
+
+/* Estilo general para los badges de tecnología en proyectos */
+.card-body .badge {
+    display: inline-block;
+    padding: 0.4em 0.7em;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background-color: #350059; /* Morado oscuro de tu tema */
+}
+.card img {
+    height: 200px; /* ⬅️ Altura fija para todas las imágenes */
+    object-fit: cover; /* Asegura que la imagen cubra el espacio sin distorsionarse */
+}
+/* ================================================= */
+/* VISIBILIDAD DE TEXTO EN LAS TARJETAS (.card) */
+/* ================================================= */
+
+/* 1. Asegurar que el cuerpo de la tarjeta tenga texto blanco */
+.card-body {
+    /* Si no tiene esta regla, agrégala para que el texto sea blanco */
+    color: #FFFFFF; 
+}
+
+/* 2. Asegurar que el texto de la descripción sea visible y blanco */
+.card-text {
+    color: #FFFFFF; /* ⬅️ Asegura que el párrafo sea BLANCO */
+}
+
+/* 3. Asegurar que el texto pequeño (small) sea legible (no gris muy tenue) */
+.card-text.small {
+    color: #DDDDDD !important; /* Un blanco suave para las descripciones largas */
+}
+
+/* 4. Títulos de Tarjetas: Asegurar que el h4 de la tarjeta sea blanco */
+.card-title {
+    color: #FFFFFF !important; /* El título del proyecto debe ser blanco */
+    font-weight: 700;
+}
